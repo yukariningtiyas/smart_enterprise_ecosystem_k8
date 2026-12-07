@@ -284,3 +284,29 @@ h6.text-uppercase.text-muted::after{content:"";flex:1;height:1px;background:line
 .stat-card small{display:block;font-size:.72rem;letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stat-card h5{white-space:nowrap;font-size:1.3rem;font-size:clamp(1rem,7.5cqw,1.45rem);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .stat-card::after{width:100px;height:100px;right:-30px;top:-40px}
+
+/* Perbaikan kerapian tinggi & teks card di dashboard dan halaman lain */
+.row > [class*="col-"] > .card {
+    height: 100%;
+}
+.stat-card {
+    height: 100%;
+    min-height: 92px;
+}
+.stat-icon {
+    flex-shrink: 0;
+}
+.stat-card > div:not(.stat-icon) {
+    flex: 1;
+    min-width: 0;
+}
+.stat-card h5 {
+    font-size: clamp(1.05rem, 1.25vw, 1.35rem);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.card .list-group-item {
+    gap: .75rem;
+    align-items: center;
+}

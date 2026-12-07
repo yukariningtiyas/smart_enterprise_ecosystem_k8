@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Models\Role;
@@ -8,14 +9,14 @@ use Illuminate\Validation\Rule;
 
 class UserController extends Controller
 {
-    private function rules(?User $user = null): array
+    private function nonAdminRoles()
     {
-        return [
-            'name'    => 'required|string|min:3|max:100',
-            'email'   => ['required', 'email', 'max:100', Rule::unique('users', 'email')->ignore($user?->id)],
-            'role_id' => 'required|exists:roles,id',
-            'password'=> [$user ? 'nullable' : 'required', 'string', 'min:8', 'confirmed'],
-        ];
+        return Role::where('nama', '!=', 'admin')->pluck('label', 'id');
+    }
+
+    private function isAdmin(User $user): bool
+    {
+        return $user->role?->nama === 'admin';
     }
 
     public function index()
@@ -23,54 +24,80 @@ class UserController extends Controller
         return view('user.index', ['data' => User::with('role')->orderBy('name')->paginate(10)]);
     }
 
-    public function create() { return view('user.create', ['roles' => Role::pluck('label', 'id')]); }
+    public function create()
+    {
+        return view('user.create', ['roles' => $this->nonAdminRoles()]);
+    }
 
     public function store(Request $request)
     {
-        $request->merge(['email' => strtolower(trim($request->email))]);   // samakan huruf kecil
+        $request->merge(['email' => strtolower(trim((string) $request->email))]);
+        $adminRoleId = Role::where('nama', 'admin')->value('id');
 
         $v = $request->validate([
-            // ...kolom lain tetap...
-            'email' => ['required', 'email', 'max:100',
-                        'regex:/^[A-Za-z0-9._%+-]+@gmail\.com$/i',
-                        'unique:users,email'],
+            'name'     => 'required|string|min:3|max:100',
+            'email'    => ['required', 'email', 'max:100', 'unique:users,email'],
+            'role_id'  => ['required', 'exists:roles,id', Rule::notIn([$adminRoleId])],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
         ], [
-            'email.regex'  => 'Email harus menggunakan domain @gmail.com.',
-            'email.unique' => 'Email ini sudah dipakai akun lain.',
+            'role_id.not_in' => 'Role Admin hanya boleh ada 1 dan tidak dapat ditambahkan.',
+            'email.unique'   => 'Email ini sudah dipakai akun lain.',
         ]);
-        User::create($v);                       // password otomatis di-hash (cast 'hashed')
+
+        User::create($v);
+
         return redirect()->route('user.index')->with('success', 'Pengguna berhasil ditambahkan.');
     }
 
     public function edit(User $user)
     {
-        return view('user.edit', ['user' => $user, 'roles' => Role::pluck('label', 'id')]);
+        if ($this->isAdmin($user)) {
+            return redirect()->route('user.index')->with('error', 'Akun Admin utama tidak dapat diubah.');
+        }
+
+        return view('user.edit', ['user' => $user, 'roles' => $this->nonAdminRoles()]);
     }
 
     public function update(Request $request, User $user)
     {
-        $request->merge(['email' => strtolower(trim($request->email))]);
+        if ($this->isAdmin($user)) {
+            return redirect()->route('user.index')->with('error', 'Akun Admin utama tidak dapat diubah.');
+        }
+
+        $request->merge(['email' => strtolower(trim((string) $request->email))]);
+        $adminRoleId = Role::where('nama', 'admin')->value('id');
 
         $v = $request->validate([
-            // ...kolom lain tetap...
-            'email' => ['required', 'email', 'max:100',
-                        'regex:/^[A-Za-z0-9._%+-]+@gmail\.com$/i',
-                        Rule::unique('users', 'email')->ignore($user->id)],
+            'name'     => 'required|string|min:3|max:100',
+            'email'    => ['required', 'email', 'max:100', Rule::unique('users', 'email')->ignore($user->id)],
+            'role_id'  => ['required', 'exists:roles,id', Rule::notIn([$adminRoleId])],
+            'password' => ['nullable', 'string', 'min:8', 'confirmed'],
         ], [
-            'email.regex'  => 'Email harus menggunakan domain @gmail.com.',
-            'email.unique' => 'Email ini sudah dipakai akun lain.',
+            'role_id.not_in' => 'Role Admin tidak dapat diberikan ke pengguna lain.',
+            'email.unique'   => 'Email ini sudah dipakai akun lain.',
         ]);
-        if (empty($v['password'])) unset($v['password']);   // kosong = password tidak diubah
+
+        if (empty($v['password'])) {
+            unset($v['password']);
+        }
+
         $user->update($v);
+
         return redirect()->route('user.index')->with('success', 'Data pengguna diperbarui.');
     }
 
     public function destroy(Request $request, User $user)
     {
+        if ($this->isAdmin($user)) {
+            return back()->with('error', 'Akun Admin utama tidak dapat dihapus.');
+        }
+
         if ($user->id === $request->user()->id) {
             return back()->with('error', 'Anda tidak dapat menghapus akun yang sedang digunakan.');
         }
+
         $user->delete();
+
         return back()->with('success', 'Pengguna dihapus.');
     }
 }

@@ -65,7 +65,7 @@ class EnterpriseDataSeeder extends Seeder
         $inventoryData = [
             [
                 'kode_barang' => 'LPT-TP14',
-                'nama' => 'Lenovo ThinkPad E14 Gen 5 (Core i5/16GB/512GB)',
+                'nama' => 'Lenovo ThinkPad E14 G5',
                 'stok' => 24,
                 'stok_minimum' => 8,
                 'harga_jual' => 14500000,
@@ -74,7 +74,7 @@ class EnterpriseDataSeeder extends Seeder
             ],
             [
                 'kode_barang' => 'MNT-DL24',
-                'nama' => 'Monitor Dell P2422H 24 Inch FHD IPS',
+                'nama' => 'Monitor Dell P2422H 24"',
                 'stok' => 35,
                 'stok_minimum' => 10,
                 'harga_jual' => 3250000,
@@ -83,7 +83,7 @@ class EnterpriseDataSeeder extends Seeder
             ],
             [
                 'kode_barang' => 'PRT-EP32',
-                'nama' => 'Printer Epson EcoTank L3250 Wi-Fi',
+                'nama' => 'Printer Epson L3250 Wi-Fi',
                 'stok' => 18,
                 'stok_minimum' => 6,
                 'harga_jual' => 3100000,
@@ -101,7 +101,7 @@ class EnterpriseDataSeeder extends Seeder
             ],
             [
                 'kode_barang' => 'UPS-AP11',
-                'nama' => 'UPS APC Back-UPS 1100VA BX1100LI-MS',
+                'nama' => 'UPS APC 1100VA',
                 'stok' => 7,
                 'stok_minimum' => 10,
                 'harga_jual' => 1750000,
@@ -110,7 +110,7 @@ class EnterpriseDataSeeder extends Seeder
             ],
             [
                 'kode_barang' => 'KRT-A480',
-                'nama' => 'Kertas HVS PaperOne A4 80gsm (1 Dus / 5 Rim)',
+                'nama' => 'Kertas PaperOne A4 80gsm',
                 'stok' => 95,
                 'stok_minimum' => 25,
                 'harga_jual' => 265000,
@@ -222,7 +222,7 @@ class EnterpriseDataSeeder extends Seeder
                 'nama' => 'PT Mandiri Karya Konstruksi',
                 'email' => 'pengadaan@mandirikonstruksi.co.id',
                 'telepon' => '021-57903321',
-                'kebutuhan' => 'Pengadaan 10 unit laptop kerja dan 10 monitor untuk tim proyek baru',
+                'kebutuhan' => 'Pengadaan 10 laptop & 10 monitor proyek',
                 'anggaran' => 180000000,
                 'frekuensi_komunikasi' => 4,
                 'status' => 'deal',
@@ -232,7 +232,7 @@ class EnterpriseDataSeeder extends Seeder
                 'nama' => 'CV Sinar Harapan Logistik',
                 'email' => 'operasional@sinarharapanlog.id',
                 'telepon' => '031-8472210',
-                'kebutuhan' => 'Peremajaan perangkat jaringan kantor cabang Surabaya & printer operasional',
+                'kebutuhan' => 'Router & printer cabang Surabaya',
                 'anggaran' => 45000000,
                 'frekuensi_komunikasi' => 3,
                 'status' => 'deal',
@@ -242,7 +242,7 @@ class EnterpriseDataSeeder extends Seeder
                 'nama' => 'PT Medika Sehat Sentosa',
                 'email' => 'it@medikasentosa.co.id',
                 'telepon' => '022-7319044',
-                'kebutuhan' => 'Kebutuhan 15 unit UPS untuk ruang server klinik dan kertas administrasi rutin',
+                'kebutuhan' => '15 unit UPS server & kertas rutin',
                 'anggaran' => 35000000,
                 'frekuensi_komunikasi' => 2,
                 'status' => 'negotiation',
@@ -252,7 +252,7 @@ class EnterpriseDataSeeder extends Seeder
                 'nama' => 'Koperasi Sejahtera Bersama',
                 'email' => 'admin@koperasisejahtera.or.id',
                 'telepon' => '024-3548821',
-                'kebutuhan' => 'Penawaran awal 5 unit laptop administrasi dan printer kasir',
+                'kebutuhan' => '5 laptop administrasi & printer kasir',
                 'anggaran' => 85000000,
                 'frekuensi_komunikasi' => 1,
                 'status' => 'prospect',
@@ -429,7 +429,7 @@ class EnterpriseDataSeeder extends Seeder
                 'kategori' => 'Penjualan Produk',
                 'nominal' => $totalOrder1,
                 'tanggal' => now()->subDays(10)->toDateString(),
-                'deskripsi' => 'Pelunasan INV-2026-0001 dari PT Mandiri Karya Konstruksi',
+                'deskripsi' => 'Pelunasan INV-2026-0001 (BCA)',
                 'created_by' => $keuanganUser?->id,
             ]
         );
@@ -452,7 +452,7 @@ class EnterpriseDataSeeder extends Seeder
                 'kategori' => 'Operasional Gudang & Logistik',
                 'nominal' => 4250000,
                 'tanggal' => now()->subDays(3)->toDateString(),
-                'deskripsi' => 'Biaya ekspedisi kargo pengiriman perangkat ke Surabaya dan perlengkapan packing',
+                'deskripsi' => 'Biaya kargo pengiriman Surabaya',
                 'created_by' => $keuanganUser?->id,
             ]
         );

@@ -7,13 +7,21 @@
     <thead><tr><th>Nama</th><th>Email</th><th>Role</th><th></th></tr></thead>
     <tbody>
     @foreach($data as $u)
-        <tr><td>{{ $u->name }}</td><td>{{ $u->email }}</td>
+        <tr>
+            <td>{{ $u->name }}</td>
+            <td>{{ $u->email }}</td>
             <td><span class="badge text-bg-primary">{{ $u->role->label ?? '-' }}</span></td>
             <td class="text-end">
-                <a href="{{ route('user.edit', $u) }}" class="btn btn-sm btn-outline-warning"><i class="bi bi-pencil"></i></a>
-                <form action="{{ route('user.destroy', $u) }}" method="POST" class="d-inline" data-confirm="Hapus pengguna ini?">
-                    @csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form>
-            </td></tr>
+                @if(($u->role->nama ?? '') === 'admin')
+                    <span class="badge text-bg-light text-muted border"><i class="bi bi-lock-fill"></i> Dilindungi</span>
+                @else
+                    <a href="{{ route('user.edit', $u) }}" class="btn btn-sm btn-outline-warning"><i class="bi bi-pencil"></i></a>
+                    <form action="{{ route('user.destroy', $u) }}" method="POST" class="d-inline" data-confirm="Hapus pengguna ini?">
+                        @csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                    </form>
+                @endif
+            </td>
+        </tr>
     @endforeach
     </tbody>
 </table></div></div>
