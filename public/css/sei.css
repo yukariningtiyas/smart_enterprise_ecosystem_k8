@@ -286,9 +286,6 @@ h6.text-uppercase.text-muted::after{content:"";flex:1;height:1px;background:line
 .stat-card::after{width:100px;height:100px;right:-30px;top:-40px}
 
 /* Perbaikan kerapian tinggi & teks card di dashboard dan halaman lain */
-.row > [class*="col-"] > .card {
-    height: 100%;
-}
 .stat-card {
     height: 100%;
     min-height: 92px;
