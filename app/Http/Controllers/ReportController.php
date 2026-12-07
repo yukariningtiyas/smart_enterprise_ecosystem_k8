@@ -43,9 +43,13 @@ class ReportController extends Controller
 
     public function escm()
     {
+        $ymExpr = DB::getDriverName() === 'pgsql'
+            ? "TO_CHAR(tanggal, 'YYYY-MM')"
+            : (DB::getDriverName() === 'sqlite' ? "strftime('%Y-%m', tanggal)" : "DATE_FORMAT(tanggal, '%Y-%m')");
+
         return view('report.escm', [
             'stok'   => Inventory::with('vendor')->orderBy('nama')->get(),
-            'mutasi' => StockMovement::select(DB::raw("DATE_FORMAT(tanggal,'%Y-%m') as bulan"), 'tipe', DB::raw('SUM(jumlah) as total'))
+            'mutasi' => StockMovement::select(DB::raw("{$ymExpr} as bulan"), 'tipe', DB::raw('SUM(jumlah) as total'))
                             ->groupBy('bulan', 'tipe')->orderBy('bulan')->get(),
             'po'     => PurchaseOrder::select('status', DB::raw('COUNT(*) as n'))->groupBy('status')->get(),
         ]);

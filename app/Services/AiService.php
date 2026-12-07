@@ -247,11 +247,15 @@ class AiService
         $bulanIni = now()->format('Y-m');
         $r = ['dianalisis' => 0, 'dilewati' => 0, 'perlu_pesan' => 0, 'kritis' => 0];
 
+        $ymExpr = DB::getDriverName() === 'pgsql'
+            ? "TO_CHAR(tanggal, 'YYYY-MM')"
+            : (DB::getDriverName() === 'sqlite' ? "strftime('%Y-%m', tanggal)" : "DATE_FORMAT(tanggal, '%Y-%m')");
+
         foreach (Inventory::with('vendor')->get() as $b) {
             $pakai = DB::table('escm_stock_movements')
                 ->where('inventory_id', $b->id)->where('tipe', 'keluar')
-                ->whereRaw("DATE_FORMAT(tanggal, '%Y-%m') < ?", [$bulanIni])
-                ->selectRaw("DATE_FORMAT(tanggal, '%Y-%m') as bulan, SUM(jumlah) as total")
+                ->whereRaw("{$ymExpr} < ?", [$bulanIni])
+                ->selectRaw("{$ymExpr} as bulan, SUM(jumlah) as total")
                 ->groupBy('bulan')->orderByDesc('bulan')->limit(3)->get();
 
             if ($pakai->isEmpty()) { $r['dilewati']++; continue; }

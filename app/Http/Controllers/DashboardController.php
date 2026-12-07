@@ -58,8 +58,11 @@ class DashboardController extends Controller
                 $isi('ERP', 'totalGaji',  fn () => \App\Models\Payroll::where('periode', $d['periodeGaji'])->sum('total_gaji'));
             }
             $isi('ERP', 'transaksi',      fn () => \App\Models\Finance::latest('tanggal')->latest('id')->take(5)->get());
+            $ymExpr = DB::getDriverName() === 'pgsql'
+                ? "TO_CHAR(tanggal, 'YYYY-MM')"
+                : (DB::getDriverName() === 'sqlite' ? "strftime('%Y-%m', tanggal)" : "DATE_FORMAT(tanggal, '%Y-%m')");
             $isi('ERP', 'grafik',         fn () => \App\Models\Finance::select(
-                    DB::raw("DATE_FORMAT(tanggal,'%Y-%m') as bulan"),
+                    DB::raw("{$ymExpr} as bulan"),
                     DB::raw("SUM(CASE WHEN jenis='pemasukan' THEN nominal ELSE 0 END) as masuk"),
                     DB::raw("SUM(CASE WHEN jenis='pengeluaran' THEN nominal ELSE 0 END) as keluar"))
                     ->groupBy('bulan')->orderBy('bulan')->get());
