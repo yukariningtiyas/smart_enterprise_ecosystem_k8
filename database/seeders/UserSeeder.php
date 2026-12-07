@@ -25,12 +25,21 @@ class UserSeeder extends Seeder
             );
         }
 
+        // Hapus akun tambahan jika sebelumnya sempat ter-seed
+        User::whereIn('email', [
+            'raka.pratama@nusantaraniaga.co.id',
+            'nadia.kusuma@nusantaraniaga.co.id',
+            'bagus.santoso@nusantaraniaga.co.id',
+            'siti.rahmawati@nusantaraniaga.co.id',
+            'hendra.wijaya@nusantaraniaga.co.id',
+        ])->delete();
+
         $akun = [
-            ['Raka Pratama',    'admin.sei@gmail.com',    'admin'],
-            ['Nadia Kusuma',    'sales.sei@gmail.com',    'sales'],
-            ['Bagus Santoso',   'gudang.sei@gmail.com',   'manajer_gudang'],
-            ['Siti Rahmawati',  'keuangan.sei@gmail.com', 'keuangan'],
-            ['Hendra Wijaya',   'pimpinan.sei@gmail.com', 'pimpinan'],
+            ['Admin Sistem',  'admin.sei@gmail.com',    'admin'],
+            ['Sales Satu',    'sales.sei@gmail.com',    'sales'],
+            ['Gudang Satu',   'gudang.sei@gmail.com',   'manajer_gudang'],
+            ['Keuangan Satu', 'keuangan.sei@gmail.com', 'keuangan'],
+            ['Pimpinan Satu', 'pimpinan.sei@gmail.com', 'pimpinan'],
         ];
 
         foreach ($akun as [$nama, $email, $role]) {
