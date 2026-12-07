@@ -26,11 +26,11 @@ class UserSeeder extends Seeder
         }
 
         $akun = [
-            ['Raka Pratama',    'raka.pratama@nusantaraniaga.co.id',    'admin'],
-            ['Nadia Kusuma',    'nadia.kusuma@nusantaraniaga.co.id',    'sales'],
-            ['Bagus Santoso',   'bagus.santoso@nusantaraniaga.co.id',   'manajer_gudang'],
-            ['Siti Rahmawati',  'siti.rahmawati@nusantaraniaga.co.id',  'keuangan'],
-            ['Hendra Wijaya',   'hendra.wijaya@nusantaraniaga.co.id',   'pimpinan'],
+            ['Raka Pratama',    'admin.sei@gmail.com',    'admin'],
+            ['Nadia Kusuma',    'sales.sei@gmail.com',    'sales'],
+            ['Bagus Santoso',   'gudang.sei@gmail.com',   'manajer_gudang'],
+            ['Siti Rahmawati',  'keuangan.sei@gmail.com', 'keuangan'],
+            ['Hendra Wijaya',   'pimpinan.sei@gmail.com', 'pimpinan'],
         ];
 
         foreach ($akun as [$nama, $email, $role]) {

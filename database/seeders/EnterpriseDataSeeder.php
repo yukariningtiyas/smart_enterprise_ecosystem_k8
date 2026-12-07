@@ -24,9 +24,9 @@ class EnterpriseDataSeeder extends Seeder
 {
     public function run(): void
     {
-        $salesUser = User::where('email', 'nadia.kusuma@nusantaraniaga.co.id')->first();
-        $gudangUser = User::where('email', 'bagus.santoso@nusantaraniaga.co.id')->first();
-        $keuanganUser = User::where('email', 'siti.rahmawati@nusantaraniaga.co.id')->first();
+        $salesUser = User::where('email', 'sales.sei@gmail.com')->first();
+        $gudangUser = User::where('email', 'gudang.sei@gmail.com')->first();
+        $keuanganUser = User::where('email', 'keuangan.sei@gmail.com')->first();
 
         // 1. Vendor / Pemasok (ESCM)
         $vendorsData = [
